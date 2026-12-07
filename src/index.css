@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif-editorial: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+    --font-sans-ui: 'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono-meter: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans-ui);
+    background-color: #161210;
+    color: #2c221c;
+    overflow: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-meter {
+  font-family: var(--font-mono-meter);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm translucent sulfuric tracing paper (硫酸纸) dialogue texture */
+.sulfuric-paper {
+  background-color: rgba(248, 243, 234, 0.93);
+  background-image:
+    linear-gradient(to bottom, rgba(164, 141, 114, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.45), transparent 65%);
+  background-size: 100% 28px, 100% 100%;
+  border: 1px solid rgba(112, 87, 65, 0.22);
+  box-shadow: 0 18px 40px -14px rgba(24, 16, 10, 0.42);
+}
+
+/* Vintage ruled diary paper texture (暗房日记纸张质感) */
+.diary-paper {
+  background-color: #f4ead7;
+  background-image:
+    linear-gradient(90deg, rgba(168, 72, 62, 0.22) 1px, transparent 1px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(122, 102, 82, 0.16) 32px
+    );
+  background-position: 40px 0, 0 0;
+  background-size: 100% 100%, 100% 32px;
+  box-shadow: 0 24px 55px -16px rgba(10, 8, 6, 0.65);
+}
+
+/* Soft breathing hotspot ring on reality exploration scene */
+@keyframes hotspotBreath {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.hotspot-ring {
+  animation: hotspotBreath 2.6s ease-in-out infinite;
+}
+
+/* Negative world breathing vignette */
+@keyframes vignetteBreath {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.negative-vignette {
+  animation: vignetteBreath 4.2s ease-in-out infinite;
+}
+
+/* Kraft paper photo rising animation for Character Fixing ritual */
+@keyframes paperRise {
+  0% {
+    transform: translateY(65px) scale(0.94);
+    opacity: 0.25;
+  }
+  65% {
+    transform: translateY(-6px) scale(1.01);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-paper-rise {
+  animation: paperRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Visual-novel watercolor paper dialogue sheet */
+.dialogue-paper-banner {
+  background-color: rgba(250, 244, 232, 0.96);
+  background-image:
+    radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.65), transparent 55%),
+    linear-gradient(to bottom, rgba(164, 141, 114, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 26px;
+  border: 1.5px solid rgba(92, 68, 48, 0.28);
+  box-shadow:
+    0 20px 44px -12px rgba(18, 12, 8, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+@keyframes cueBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.animate-cue-bob {
+  animation: cueBob 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-ring,
+  .negative-vignette,
+  .animate-paper-rise,
+  .animate-cue-bob {
+    animation: none !important;
+  }
+}

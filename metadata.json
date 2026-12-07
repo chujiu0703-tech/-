@@ -1,0 +1,6 @@
+{
+  "name": "银盐往事 · 1998",
+  "description": "1998年江南临水巷的手工修片与暗房解谜游戏：洗净模糊的昨日，替委托人完成来不及说出口的告别。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
